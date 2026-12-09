@@ -62,19 +62,16 @@ tasks.register('highLevelDataSetup', JavaExec) {
 }
 
 
-tasks.register('smoke', Test) {
+tasks.register('smoke', JavaExec) {
   description = 'Executes smoke tests against an the CCD Case Activity API instance just deployed'
-  setTestClassesDirs(sourceSets.aat.output.classesDirs)
+  mainClass = "uk.gov.hmcts.ccd.caseactivity.befta.CaseActivityBeftaMain"
+  classpath = configurations.cucumberRuntime + sourceSets.aat.runtimeClasspath + sourceSets.main.output + sourceSets.test.output
+  jvmArgs = ['--add-opens=java.base/java.lang.reflect=ALL-UNNAMED']
+  args = ['--plugin', "json:${rootDir}/target/cucumber.json", '--tags', '@Smoke', '--glue',
+          'uk.gov.hmcts.befta.player', 'src/resources/features']
 
   doFirst {
     generateCucumberReports.enabled = true
-    javaexec {
-      main = "uk.gov.hmcts.ccd.caseactivity.befta.CaseActivityBeftaMain"
-      classpath += configurations.cucumberRuntime + sourceSets.aat.runtimeClasspath + sourceSets.main.output + sourceSets.test.output
-      jvmArgs = ['--add-opens=java.base/java.lang.reflect=ALL-UNNAMED']
-      args = ['--plugin', "json:${rootDir}/target/cucumber.json", '--tags', '@Smoke', '--glue',
-              'uk.gov.hmcts.befta.player', 'src/resources/features']
-    }
   }
 
   finalizedBy {
@@ -89,19 +86,16 @@ tasks.register('smoke', Test) {
   outputs.upToDateWhen { false }
 }
 
-tasks.register('functional', Test) {
+tasks.register('functional', JavaExec) {
   description = 'Executes functional tests against an the CCD Case Activity API instance just deployed'
-  setTestClassesDirs(sourceSets.aat.output.classesDirs)
+  mainClass = "uk.gov.hmcts.ccd.caseactivity.befta.CaseActivityBeftaMain"
+  classpath = configurations.cucumberRuntime + sourceSets.aat.runtimeClasspath + sourceSets.main.output + sourceSets.test.output
+  jvmArgs = ['--add-opens=java.base/java.lang.reflect=ALL-UNNAMED']
+  args = ['--plugin', "json:${rootDir}/target/cucumber.json", '--tags', 'not @Ignore', '--glue',
+          'uk.gov.hmcts.befta.player', 'src/resources/features']
 
   doFirst {
     generateCucumberReports.enabled = true
-    javaexec {
-      main = "uk.gov.hmcts.ccd.caseactivity.befta.CaseActivityBeftaMain"
-      classpath += configurations.cucumberRuntime + sourceSets.aat.runtimeClasspath + sourceSets.main.output + sourceSets.test.output
-      jvmArgs = ['--add-opens=java.base/java.lang.reflect=ALL-UNNAMED']
-      args = ['--plugin', "json:${rootDir}/target/cucumber.json", '--tags', 'not @Ignore', '--glue',
-              'uk.gov.hmcts.befta.player', 'src/resources/features']
-    }
   }
 
   finalizedBy {
