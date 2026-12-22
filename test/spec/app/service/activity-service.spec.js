@@ -174,7 +174,7 @@ describe("activity service", () => {
 
   it("getActivities should return empty collections and zero unknown counts when there are no activities", async () => {
     sandbox.stub(moment, 'now').returns(TIMESTAMP);
-    sandbox.stub(redis, "pipeline").callsFake((commands) => ({
+    redis.pipeline.callsFake((commands) => ({
       exec: () => Promise.resolve(
         commands.some(([command]) => command === 'zrangebyscore') ? [[null, []]] : [],
       ),
@@ -193,7 +193,7 @@ describe("activity service", () => {
 
   it("getActivities should handle missing viewer and editor results", async () => {
     sandbox.stub(moment, 'now').returns(TIMESTAMP);
-    sandbox.stub(redis, "pipeline").callsFake((commands) => ({
+    redis.pipeline.callsFake((commands) => ({
       exec: () => Promise.resolve(
         commands.some(([command]) => command === 'zrangebyscore') ? [[null, null]] : [],
       ),
@@ -213,7 +213,7 @@ describe("activity service", () => {
   it("getActivities should reject when a Redis activity command fails", async () => {
     const redisError = new Error('WRONGTYPE Operation against a key holding the wrong kind of value');
     sandbox.stub(moment, 'now').returns(TIMESTAMP);
-    sandbox.stub(redis, "pipeline").callsFake((commands) => ({
+    redis.pipeline.callsFake((commands) => ({
       exec: () => Promise.resolve(
         commands.some(([command, key]) => command === 'zrangebyscore' && key.endsWith(':viewers'))
           ? [[redisError, null]]
