@@ -3634,15 +3634,15 @@ __metadata:
   linkType: hard
 
 "ioredis@npm:^6.0.0":
-  version: 6.1.1
-  resolution: "ioredis@npm:6.1.1"
+  version: 6.2.0
+  resolution: "ioredis@npm:6.2.0"
   dependencies:
     "@ioredis/commands": "npm:2.4.0"
     debug: "npm:4.4.3"
     denque: "npm:2.1.0"
     redis-errors: "npm:1.2.0"
     standard-as-callback: "npm:2.1.0"
-  checksum: 10/a362bb6a9859da6e17523a1127445caa3609cb8cf372170e3887ac4ede00da62d3455da18a9d54443293b8b654dbc54576f4b7603630770ba7314a4090a35ec9
+  checksum: 10/270a0417f338f650a4d32fa8f84cb297a0e2b1a08e3bd7440c5eef8a26a000a2211aae0dd805d8cf305a3671f504030821bfb995e732b7578ad73eaaf7fab6ba
   languageName: node
   linkType: hard
 
